@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7v20x0dw5f6g"]
+
+[ext_resource type="Texture2D" uid="uid://bprf7kboq40os" path="res://src/gfx/containercap.png" id="1_ixl0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqq3v"]
+size = Vector2(148, 68)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_gqq3v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ixl0x")

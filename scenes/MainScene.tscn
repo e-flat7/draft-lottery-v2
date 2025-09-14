@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://5hwrxrowwc48"]
+
+[ext_resource type="Texture2D" uid="uid://dvjuauple6vds" path="res://src/gfx/bg/ice.png" id="1_c6dvc"]
+[ext_resource type="Script" uid="uid://cgw64sy1ufvsd" path="res://scenes/main_scene.gd" id="1_k24pf"]
+[ext_resource type="Texture2D" uid="uid://deprgdaiobjru" path="res://src/gfx/2d_lights_and_shadows_neutral_point_light.webp" id="2_ibiss"]
+[ext_resource type="PackedScene" uid="uid://b0pqmg136hfv1" path="res://scenes/game_controller.tscn" id="5_k24pf"]
+[ext_resource type="Script" uid="uid://v3l7t6y7rvto" path="res://scripts/state machine/statemachine.gd" id="5_ygjfp"]
+
+[node name="MainScene" type="Node2D"]
+script = ExtResource("1_k24pf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_c6dvc")
+centered = false
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.122894, 0.224741, 0.48144, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(266, 415)
+color = Color(1, 0.22, 0.22, 1)
+texture = ExtResource("2_ibiss")
+height = 1170.0
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+position = Vector2(238, -102)
+rotation = 0.767945
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_ygjfp")
+metadata/_custom_type_script = "uid://v3l7t6y7rvto"
+
+[node name="GameController" parent="." instance=ExtResource("5_k24pf")]
+position = Vector2(960, 540)
+oneBallPerTeam = false

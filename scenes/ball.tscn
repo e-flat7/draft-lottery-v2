@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3 uid="uid://7baeoya40s5b"]
+
+[ext_resource type="Script" uid="uid://dn8i3nq58n2ib" path="res://scenes/ball.gd" id="1_f7cbr"]
+[ext_resource type="Texture2D" uid="uid://ok7drcwfpm23" path="res://src/gfx/ball_base.png" id="1_vgtbs"]
+[ext_resource type="Texture2D" uid="uid://ca673oayr73qu" path="res://src/gfx/ball_normals.png" id="2_51qsx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f7cbr"]
+friction = 0.0
+bounce = 10.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_tbjw5"]
+diffuse_texture = ExtResource("1_vgtbs")
+normal_texture = ExtResource("2_51qsx")
+specular_texture = ExtResource("1_vgtbs")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
+radius = 16.0
+
+[node name="Node2D" type="RigidBody2D"]
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_f7cbr")
+lock_rotation = true
+continuous_cd = 1
+script = ExtResource("1_f7cbr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("CanvasTexture_tbjw5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cxlvu")

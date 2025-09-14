@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://b0pqmg136hfv1"]
+
+[ext_resource type="Script" uid="uid://ck4ubygepmtlx" path="res://scenes/game_controller.gd" id="1_ts4rt"]
+[ext_resource type="Script" uid="uid://v3l7t6y7rvto" path="res://scripts/state machine/statemachine.gd" id="1_vc4nx"]
+[ext_resource type="PackedScene" uid="uid://da02jta16ck7l" path="res://scenes/ball_cage.tscn" id="2_h843c"]
+[ext_resource type="Script" uid="uid://1e67m3lmgwnr" path="res://scripts/state machine/states/setup.gd" id="2_ts4rt"]
+[ext_resource type="Script" uid="uid://bc160n7lpo86i" path="res://scripts/state machine/states/state.gd" id="4_rc0pn"]
+[ext_resource type="Script" uid="uid://8156bkiir064" path="res://scenes/ball_dropping.gd" id="5_e85df"]
+
+[node name="GameController" type="Node2D" node_paths=PackedStringArray("stateMachine", "ballCage", "Balls")]
+script = ExtResource("1_ts4rt")
+stateMachine = NodePath("StateMachine")
+ballCage = NodePath("BallCage")
+Balls = NodePath("Balls")
+
+[node name="BallCage" parent="." instance=ExtResource("2_h843c")]
+
+[node name="Balls" type="Node2D" parent="."]
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("starting_state")]
+script = ExtResource("1_vc4nx")
+starting_state = NodePath("Setup")
+metadata/_custom_type_script = "uid://v3l7t6y7rvto"
+
+[node name="Setup" type="Node" parent="StateMachine" node_paths=PackedStringArray("next_state")]
+script = ExtResource("2_ts4rt")
+next_state = NodePath("../Ball Dropping")
+metadata/_custom_type_script = "uid://bc160n7lpo86i"
+
+[node name="Ball Dropping" type="Node" parent="StateMachine"]
+script = ExtResource("5_e85df")
+metadata/_custom_type_script = "uid://bc160n7lpo86i"
+
+[node name="Removal" type="Node" parent="StateMachine"]
+script = ExtResource("4_rc0pn")
+metadata/_custom_type_script = "uid://bc160n7lpo86i"
+
+[node name="Winner" type="Node" parent="StateMachine"]
+script = ExtResource("4_rc0pn")
+metadata/_custom_type_script = "uid://bc160n7lpo86i"
